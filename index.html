@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11150F">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Conquête">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<title>Conquête</title>
+<link rel="stylesheet" href="noyau.css?v=1">
+<style>
+/* Identité propre au jeu */
+:root{--fond:#11150F;--carte:#1D241B;--trait:#3D4A39;--encre:#F1EEDF;--doux:#A9B3A0;--accent:#D8A24A;--surAccent:#241703;--voile:color-mix(in srgb,#D8A24A 14%,#1D241B);
+--face:#EFE6CF;--surFace:#1B2117;--dos:#2A3427;--titre:"Copperplate","Avenir Next",serif;--police:"Avenir Next",-apple-system,system-ui,sans-serif;--decor:none;--rayon:10px}
+.doux{color:var(--doux)}.pose{display:flex;flex-direction:column;align-items:center;gap:4px}.pose small{color:var(--doux);font-size:12px;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root{--p0:#C9483F;--p1:#3E78C2;--p2:#4C9A4F;--p3:#C79A2B;--p4:#8E5BB8;--p5:#2E9C94;--p6:#6B7068;--mer:#0C1A20}
+.p0{--j:var(--p0)}.p1{--j:var(--p1)}.p2{--j:var(--p2)}.p3{--j:var(--p3)}.p4{--j:var(--p4)}.p5{--j:var(--p5)}.pn{--j:var(--p6)}.px{--j:#333C31}
+#scene{max-width:none;overflow:hidden;gap:6px;padding:0 12px 4px}#scene>#table{flex:1 1 0;min-height:120px;width:100%;gap:6px}#mine{margin-top:0}
+.cadre{position:relative;flex:1;min-height:0;width:100%;background:var(--mer);border:1px solid var(--trait);border-radius:12px;overflow:hidden}
+.carte{overflow:visible;display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none}.fond{fill:#1A241F}.mer{stroke:#7F99A3;stroke-width:1.6;stroke-dasharray:4 4;fill:none}
+.t{fill:var(--j);stroke:#0C1310;stroke-width:1;stroke-linejoin:round;transition:fill .35s}.reg{fill:none;stroke:#F1EEDF;stroke-width:1.9;stroke-linejoin:round;pointer-events:none;opacity:.8}
+.t.non{opacity:.4}.t.can{cursor:pointer}.t.de{stroke:#fff;stroke-width:4}.t.ci{filter:brightness(1.3);stroke:#FFE9B8;stroke-width:2}.t.vi{stroke:var(--accent);stroke-width:4;filter:brightness(1.35)}
+.b circle{fill:#0D110C;stroke:var(--j);stroke-width:2}.b .z{fill:transparent;stroke:none}.b.can{cursor:pointer}.b text{fill:#fff;font:800 11px var(--police);text-anchor:middle}.b .nt{font:600 8.5px var(--police);paint-order:stroke;stroke:#0D110C;stroke-width:2.4px;stroke-linejoin:round}.b.non{opacity:.55}.b.de circle,.b.vi circle{stroke:#fff;stroke-width:3}.b .z{stroke:none!important}
+.fl{stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:7 5;pointer-events:none;animation:av 1s linear infinite}@keyframes av{to{stroke-dashoffset:-24}}
+.bas{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;align-items:center;flex:none}.puce i{width:10px;height:10px;border-radius:50%;background:var(--j);display:inline-block}.puce{font-size:12.5px;padding:2px 9px}.puce.tenu{border-color:var(--j);font-weight:700}
+.de6{display:inline-flex;width:26px;height:26px;border-radius:6px;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff;background:var(--j);border:1px solid #ffffff66}.des{position:absolute;left:8px;bottom:8px;background:#0D110Cdd;border-radius:9px;padding:5px 8px;pointer-events:none;display:flex;gap:4px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}.des span{margin:0 4px}
+.opp{flex:1 1 130px;border-left:5px solid var(--j)}.opp.mort{opacity:.4;text-decoration:line-through}#scene>#opps .inf{font-size:13px}.opp{padding:5px 9px!important}
+.moi{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center;font-size:14px;min-height:32px}.moi .mis{color:var(--doux)}.moi .mis b{color:var(--encre)}.ct{border:1px solid var(--trait);background:var(--face);color:var(--surFace);border-radius:6px;padding:3px 8px;font-size:13px;font-weight:700}.ct.a{box-shadow:0 0 0 2px var(--accent)}
+#actions{max-width:900px}#actions .pas{flex:0 0 58px;padding:8px}#actions .pas.on{background:var(--voile);border-color:var(--accent)}#actions .nb{align-self:center;min-width:52px;text-align:center;font:800 24px var(--titre);color:var(--accent)}.msg{min-height:52px}.hero .de6{width:46px;height:46px;font-size:26px;border-radius:10px}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="home">
+    <header class="tete"><div class="hero" id="hero"></div><h1>Conquête</h1><p class="sub">Des dés, des frontières et un objectif que personne ne connaît.</p></header>
+    <div class="panel"><h3>Mode de jeu</h3><div class="modes" id="segMode"></div></div>
+    <div class="panel" id="panBots"><h3 id="botsTitle"></h3><div class="seg" id="segBots"></div></div>
+    <div class="panel" id="panLevel"><h3>Niveau des ordinateurs</h3><div class="seg" id="segLevel"></div></div>
+    <div id="options"></div>
+    <div class="panel"><h3><label for="n1">Ton prénom</label></h3><input class="txt" id="n1" maxlength="14" autocomplete="off" placeholder="Joueur 1"></div>
+    <div class="panel" id="onlinePanel" hidden>
+      <h3>Compte pour jouer en ligne</h3>
+      <div id="olLogin"><form id="formLogin">
+        <input class="txt" id="olEmail" type="email" autocomplete="username" autocapitalize="none" placeholder="E-mail du compte" aria-label="E-mail du compte">
+        <input class="txt" id="olPwd" type="password" autocomplete="current-password" placeholder="Mot de passe" aria-label="Mot de passe">
+        <button class="btn sun" id="btnOlLogin" type="submit">Se connecter</button></form></div>
+      <div id="olIn" hidden>
+        <p class="olwho">Connecté : <b id="olWho"></b> <button class="linkbtn" id="btnOlLogout">Se déconnecter</button></p>
+        <h3>Rejoindre une partie</h3>
+        <div class="olrow"><input class="txt" id="olCode" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="Code" aria-label="Code de la partie"><button class="btn ghost" id="btnOlJoin">Rejoindre</button></div>
+        <button class="btn ghost" id="btnOlPlateau">Afficher en plateau (iPad)</button>
+        <p class="olhint">Plateau : l'écran montre la partie du code tapé, sans y jouer.</p>
+        <h3>Parties en cours</h3><div id="olList"></div>
+      </div>
+      <p class="olerr" id="olErr" role="alert" hidden></p>
+    </div>
+    <button class="btn sun" id="btnNew">Nouvelle partie</button>
+    <button class="btn ghost" id="btnResume" hidden>Reprendre la partie</button>
+    <button class="linkbtn" id="btnRules">Règles du jeu</button>
+    <p class="ver" id="ver"></p>
+  </section>
+
+  <section id="game" hidden>
+    <div class="topbar"><div class="round"><b id="titre"></b><small id="sous"></small></div>
+      <button class="iconbtn" id="btnScores" aria-label="Scores">☰</button><button class="iconbtn" id="btnMenu" aria-label="Menu">⋯</button></div>
+    <div id="chrono" hidden><div id="chronoBarre"></div><span id="chronoTxt"></span></div>
+    <div id="scene"><div id="opps"></div><div id="table"></div><div class="msg" id="msg" aria-live="polite"></div><div id="mine"></div></div>
+    <div id="actions"></div>
+  </section>
+</div>
+
+<div id="wait" hidden><div class="veilbox"><h2>Partie <span id="waitCode"></span></h2>
+  <p>Demande à l'autre joueur d'ouvrir Conquête, de choisir « En ligne », puis de taper ce code et « Rejoindre ».</p><p class="waitdots">En attente de l'autre joueur…</p>
+  <button class="btn ghost" id="btnWaitCancel">Annuler la partie</button><button class="linkbtn" id="btnWaitHome">Revenir à l'accueil (la partie reste ouverte)</button></div></div>
+<div id="offbar" role="status" hidden>Hors ligne : ton coup partira dès le retour du réseau</div>
+<div id="fin" hidden><div class="dlg" id="finCorps"></div></div>
+<dialog id="dlgRules"><div class="dlg"><h2>Règles</h2><div id="regles"></div><button class="btn sun" data-close>Compris</button></div></dialog>
+<dialog id="dlgScores"><div class="dlg"><h2>Scores</h2><div id="scoresBody"></div><button class="btn sun" data-close>Fermer</button></div></dialog>
+<dialog id="dlgMenu"><div class="dlg"><h2>Menu</h2><button class="btn ghost" id="btnMenuRules">Règles</button><button class="btn ghost" id="btnMasque" hidden></button><button class="btn ghost" id="btnQuit">Quitter vers l'accueil</button><button class="btn sun" data-close>Retour à la partie</button></div></dialog>
+<script>window.APP_VERSION = '1';</script>
+<script src="outils.js?v=1"></script>
+<script src="cartes.js?v=1"></script>
+<script src="jeu.js?v=1"></script>
+<script src="vue.js?v=1"></script>
+<script src="en-ligne.js?v=1"></script>
+<script src="noyau.js?v=1"></script>
+</body>
+</html>
