@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <title>Conquête</title>
-<link rel="stylesheet" href="noyau.css?v=1">
+<link rel="stylesheet" href="noyau.css?v=2">
 <style>
 /* Identité propre au jeu */
 :root{--fond:#11150F;--carte:#1D241B;--trait:#3D4A39;--encre:#F1EEDF;--doux:#A9B3A0;--accent:#D8A24A;--surAccent:#241703;--voile:color-mix(in srgb,#D8A24A 14%,#1D241B);
@@ -34,6 +34,19 @@
 .moi{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center;font-size:14px;min-height:32px}.moi .mis{color:var(--doux)}.moi .mis b{color:var(--encre)}.ct{border:1px solid var(--trait);background:var(--face);color:var(--surFace);border-radius:6px;padding:3px 8px;font-size:13px;font-weight:700}.ct.a{box-shadow:0 0 0 2px var(--accent)}
 #actions{max-width:900px}#actions .pas{flex:0 0 58px;padding:8px}#actions .pas.on{background:var(--voile);border-color:var(--accent)}#actions .nb{align-self:center;min-width:52px;text-align:center;font:800 24px var(--titre);color:var(--accent)}.msg{min-height:52px}.hero .de6{width:46px;height:46px;font-size:26px;border-radius:10px}
 </style>
+<style>*{touch-action:manipulation}</style>
+<script>
+/* Pas de zoom au double appui (iPhone) : le second appui rapproché est annulé puis rejoué en clic. */
+(function(){var t=0,x=0,y=0,sx=0,sy=0,deux=false;
+document.addEventListener('touchstart',function(e){deux=e.touches.length>1;sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchend',function(e){var p=e.changedTouches[0],n=Date.now(),c=e.target,
+double=!deux&&n-t<350&&Math.abs(p.clientX-x)<40&&Math.abs(p.clientY-y)<40&&Math.abs(p.clientX-sx)<10&&Math.abs(p.clientY-sy)<10;
+t=n;x=p.clientX;y=p.clientY;
+if(!double||!e.cancelable||!c.closest||c.closest('input,textarea,select,label,a,[disabled],[contenteditable]'))return;
+e.preventDefault();
+c.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:p.clientX,clientY:p.clientY}));
+},{passive:false});})();
+</script>
 </head>
 <body>
 <div id="app">
@@ -83,12 +96,12 @@
 <dialog id="dlgRules"><div class="dlg"><h2>Règles</h2><div id="regles"></div><button class="btn sun" data-close>Compris</button></div></dialog>
 <dialog id="dlgScores"><div class="dlg"><h2>Scores</h2><div id="scoresBody"></div><button class="btn sun" data-close>Fermer</button></div></dialog>
 <dialog id="dlgMenu"><div class="dlg"><h2>Menu</h2><button class="btn ghost" id="btnMenuRules">Règles</button><button class="btn ghost" id="btnMasque" hidden></button><button class="btn ghost" id="btnQuit">Quitter vers l'accueil</button><button class="btn sun" data-close>Retour à la partie</button></div></dialog>
-<script>window.APP_VERSION = '1';</script>
-<script src="outils.js?v=1"></script>
-<script src="cartes.js?v=1"></script>
-<script src="jeu.js?v=1"></script>
-<script src="vue.js?v=1"></script>
-<script src="en-ligne.js?v=1"></script>
-<script src="noyau.js?v=1"></script>
+<script>window.APP_VERSION = '2';</script>
+<script src="outils.js?v=2"></script>
+<script src="cartes.js?v=2"></script>
+<script src="jeu.js?v=2"></script>
+<script src="vue.js?v=2"></script>
+<script src="en-ligne.js?v=2"></script>
+<script src="noyau.js?v=2"></script>
 </body>
 </html>
